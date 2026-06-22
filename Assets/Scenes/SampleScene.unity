@@ -591,7 +591,7 @@ Animator:
   m_GameObject: {fileID: 115104553}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 5375a084baa44ba4f802d2b675341d5e, type: 2}
+  m_Controller: {fileID: 9100000, guid: 18188de2d0ca49a4a863c5537ab9f256, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -770,7 +770,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &336232098
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -937,11 +937,11 @@ MonoBehaviour:
   Composition:
     ScreenPosition: {x: 0, y: 0}
     DeadZone:
-      Enabled: 0
-      Size: {x: 0.2, y: 0.2}
+      Enabled: 1
+      Size: {x: 1, y: 0.2}
     HardLimits:
       Enabled: 0
-      Size: {x: 0.8, y: 0.8}
+      Size: {x: 2, y: 0.8}
       Offset: {x: 0, y: 0}
   CenterOnActivate: 1
   TargetOffset: {x: 0, y: 0, z: 0}
@@ -1021,7 +1021,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 516064024}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0.0000000074505784, y: 0.000000036687894, z: 2.7334603e-16, w: 1}
   m_LocalPosition: {x: -7.03, y: 0.39, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -1159,7 +1159,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 519420028}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0.0000000074505784, y: 0.000000036687894, z: 2.7334603e-16, w: 1}
   m_LocalPosition: {x: -7.03, y: 0.39, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -1778,7 +1778,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d733440f4aad7fb4ead48936794fe90e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxBackground
-  mainCamera: {fileID: 519420031}
+  cinemachineCamera: {fileID: 0}
 --- !u!1 &940640402
 GameObject:
   m_ObjectHideFlags: 0
@@ -2448,7 +2448,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!61 &1768249525
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -2540,8 +2540,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 842514303
+  m_SortingLayer: 2
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
@@ -2767,7 +2767,7 @@ Animator:
   m_GameObject: {fileID: 1897522785}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 5375a084baa44ba4f802d2b675341d5e, type: 2}
+  m_Controller: {fileID: 9100000, guid: 18188de2d0ca49a4a863c5537ab9f256, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -3007,9 +3007,9 @@ SceneRoots:
   - {fileID: 4329175965557969566}
   - {fileID: 1768249527}
   - {fileID: 1504234364}
-  - {fileID: 516064028}
   - {fileID: 2024855662}
   - {fileID: 93331429}
   - {fileID: 867872914}
   - {fileID: 1398737827}
   - {fileID: 336232099}
+  - {fileID: 516064028}

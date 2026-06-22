@@ -2,19 +2,27 @@ using UnityEngine;
 
 public class ParallaxBackground : MonoBehaviour
 {
-    [SerializeField] private Camera mainCamera;
+    [SerializeField] private Transform cinemachineCamera;
     
-    private Vector3 lastCameraPos;
     private float backgroundWidth;
     
     private void Start()
     {
-        if (mainCamera == null)
+        if (cinemachineCamera == null)
         {
-            mainCamera = Camera.main;
+            cinemachineCamera = UnityEngine.Object.FindObjectOfType<UnityEngine.Transform>();
+            var allTransforms = UnityEngine.Object.FindObjectsOfType<UnityEngine.Transform>();
+            foreach (var t in allTransforms)
+            {
+                if (t.name == "CinemachineCamera")
+                {
+                    cinemachineCamera = t;
+                    break;
+                }
+            }
         }
         
-        lastCameraPos = mainCamera.transform.position;
+        var mainCamera = Camera.main;
         
         // Calculate camera dimensions
         float cameraHalfHeight = mainCamera.orthographicSize;
@@ -60,21 +68,22 @@ public class ParallaxBackground : MonoBehaviour
     
     private void LateUpdate()
     {
-        Vector3 cameraPos = mainCamera.transform.position;
-        Vector3 cameraDelta = cameraPos - lastCameraPos;
+        if (cinemachineCamera == null)
+            return;
+            
+        Vector3 cinemachinePos = cinemachineCamera.position;
         
-        // Move entire Background container with camera
+        // Move background container to match cinemachine camera position
         Vector3 newPos = transform.position;
-        newPos.x += cameraDelta.x;
-        newPos.y += cameraDelta.y;
+        newPos.x = cinemachinePos.x;
+        newPos.y = cinemachinePos.y;
+        newPos.z = transform.position.z;
         transform.position = newPos;
         
         // Wrap backgrounds when they go too far
         WrapLayer("Sky1");
         WrapLayer("sky2");
         WrapLayer("sky3");
-        
-        lastCameraPos = cameraPos;
     }
     
     private void WrapLayer(string layerName)
